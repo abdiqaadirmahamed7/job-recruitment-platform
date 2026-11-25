@@ -25,6 +25,17 @@ The platform is developed using HTML, CSS, JavaScript, Node.js, Express.js, and 
   - Accepted
   - Rejected
 - Access only applications associated with their own job listings.
+  
+    ## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Employer Dashboard
+![Employer Dashboard](screenshots/employer-dashboard.png)
+
+### Login Page
+![Login](screenshots/Login.png)
 
 ## Technology Stack
 
