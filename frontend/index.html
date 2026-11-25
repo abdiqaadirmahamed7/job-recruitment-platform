@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find jobs and connect with employers through our recruitment platform."
+    />
+    <title>CareerConnect | Find Your Next Opportunity</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <
+    <header class="header">
+      <nav class="navbar">
+        <a href="index.html" class="logo"> Career<span>Connect</span> </a>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#jobs">Find Jobs</a>
+          <a href="#about">About</a>
+        </div>
+
+        <a href="employer.html" class="nav-button"> Employer Portal </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="hero-label">YOUR CAREER STARTS HERE</span>
+
+          <h1>Find a Job That Moves Your Career Forward</h1>
+
+          <p>
+            Discover opportunities, connect with employers and take the next
+            step in your professional journey.
+          </p>
+
+          <a href="#jobs" class="hero-button">Explore Opportunities</a>
+        </div>
+      </section>
+
+      <!-- Jobs Section -->
+      <section class="jobs-section" id="jobs">
+        <div class="section-heading">
+          <span>CAREER OPPORTUNITIES</span>
+          <h2>Explore Available Jobs</h2>
+          <p>Find opportunities that match your skills and interests.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by job title or company..."
+          />
+          <button id="searchButton">Search</button>
+        </div>
+
+        <!-- Job Count -->
+        <p id="jobCount" class="job-count">Loading jobs...</p>
+
+        <!-- Jobs from API -->
+        <div id="jobsContainer" class="jobs-grid">
+          <p>Loading available opportunities...</p>
+        </div>
+
+        <p id="errorMessage" class="error-message"></p>
+      </section>
+
+      <!-- About -->
+      <section class="about-section" id="about">
+        <h2>Connecting Talent With Opportunity</h2>
+        <p>
+          CareerConnect helps job seekers discover career opportunities and
+          employers connect with qualified talent.
+        </p>
+      </section>
+
+      <!-- Application Modal -->
+      <div class="modal" id="applicationModal">
+        <div class="modal-content">
+          <button class="close-button" id="closeModal">&times;</button>
+
+          <h2>Apply for this Position</h2>
+          <p id="selectedJob"></p>
+
+          <form id="applicationForm">
+            <input
+              type="text"
+              id="applicantName"
+              placeholder="Your full name"
+              required
+            />
+
+            <input
+              type="email"
+              id="applicantEmail"
+              placeholder="Your email address"
+              required
+            />
+
+            <input
+              type="tel"
+              id="applicantPhone"
+              placeholder="Your phone number"
+            />
+
+            <textarea
+              id="coverLetter"
+              placeholder="Write a short cover letter..."
+              required
+            ></textarea>
+
+            <button type="submit" class="submit-button">
+              Submit Application
+            </button>
+          </form>
+
+          <p id="applicationMessage"></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <h2>CareerConnect</h2>
+      <p>Connecting people with opportunities.</p>
+      <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

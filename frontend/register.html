@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Registration | CareerConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                Career<span>Connect</span>
+            </a>
+            <a href="index.html" class="nav-button">Home</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <form id="registerForm" class="auth-card">
+            <h1>Create Employer Account</h1>
+            <p>Register your company on CareerConnect.</p>
+
+            <label for="companyName">Company Name</label>
+            <input
+                type="text"
+                id="companyName"
+                required
+                placeholder="Company name"
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                required
+                placeholder="Company email"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                required
+                minlength="8"
+                placeholder="At least 8 characters"
+            >
+
+            <button type="submit" class="auth-button">
+                Create Account
+            </button>
+
+            <p id="authMessage" role="status"></p>
+
+            <p class="auth-switch">
+                Already registered?
+                <a href="login.html">Sign in</a>
+            </p>
+        </form>
+    </main>
+
+    <script src="auth-client.js"></script>
+</body>
+</html>
