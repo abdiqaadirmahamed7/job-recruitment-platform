@@ -1,125 +1,273 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+        content="Manage job vacancies and candidate applications through CareerConnect." />
+
     <title>Employer Dashboard | CareerConnect</title>
+
     <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
     <header class="header">
-      <nav class="navbar">
-        <a href="index.html" class="logo"> Career<span>Connect</span> </a>
+        <nav class="navbar">
 
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="index.html#jobs">Find Jobs</a>
-          <a href="employer.html">Dashboard</a>
-        </div>
+            <a href="index.html" class="logo">
+                Career<span>Connect</span>
+            </a>
 
-        <a href="index.html" class="nav-button"> Job Website </a>
-      </nav>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#jobs">Find Jobs</a>
+                <a href="employer.html">Dashboard</a>
+            </div>
+
+            <a href="index.html" class="nav-button">
+                Job Website
+            </a>
+
+        </nav>
     </header>
 
+
     <main class="employer-main">
-      <section class="section-heading">
-        <span>EMPLOYER CONTROL PANEL</span>
-        <h1>Application Management</h1>
-        <p>Review and manage candidate applications.</p>
-      </section>
 
-      <section class="stats-grid">
-        <div class="employer-stat">
-          <p>Total Applications</p>
-          <h2 id="totalCount">0</h2>
-        </div>
+        <!-- Dashboard Heading -->
+        <section class="section-heading">
+            <span>EMPLOYER CONTROL PANEL</span>
 
-        <div class="employer-stat">
-          <p>Pending</p>
-          <h2 id="pendingCount">0</h2>
-        </div>
+            <h1>Employer Dashboard</h1>
 
-        <div class="employer-stat">
-          <p>Accepted</p>
-          <h2 id="acceptedCount">0</h2>
-        </div>
+            <p>
+                Publish jobs, manage vacancies and review candidate applications.
+            </p>
+        </section>
 
-        <div class="employer-stat">
-          <p>Rejected</p>
-          <h2 id="rejectedCount">0</h2>
-        </div>
-      </section>
 
-      <section class="post-job-section">
-        <h2>Publish a New Job</h2>
-        <p>Create a vacancy for job seekers.</p>
+        <!-- Job Statistics -->
+        <section class="stats-grid">
 
-        <form id="jobForm">
-          <input type="text" id="jobTitle" placeholder="Job title" required />
+            <div class="employer-stat">
+                <p>Total Jobs</p>
+                <h2 id="totalJobsCount">0</h2>
+            </div>
 
-          <input
-            type="text"
-            id="companyName"
-            placeholder="Company name"
-            required
-          />
+            <div class="employer-stat">
+                <p>Open Jobs</p>
+                <h2 id="openJobsCount">0</h2>
+            </div>
 
-          <input type="text" id="jobLocation" placeholder="Job location" />
+            <div class="employer-stat">
+                <p>Closed Jobs</p>
+                <h2 id="closedJobsCount">0</h2>
+            </div>
 
-          <select id="jobType" required>
-            <option value="">Select job type</option>
-            <option value="Full-time">Full-time</option>
-            <option value="Part-time">Part-time</option>
-            <option value="Internship">Internship</option>
-            <option value="Remote">Remote</option>
-          </select>
+        </section>
 
-          <textarea
-            id="jobDescription"
-            placeholder="Write the job description..."
-            required
-          ></textarea>
 
-          <button type="submit" class="status-button">Publish Job</button>
+        <!-- Application Statistics -->
+        <section class="stats-grid">
 
-          <p id="jobMessage"></p>
-        </form>
-      </section>
+            <div class="employer-stat">
+                <p>Total Applications</p>
+                <h2 id="totalCount">0</h2>
+            </div>
 
-      <section class="applications-section">
-        <h2>Candidate Applications</h2>
+            <div class="employer-stat">
+                <p>Pending</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
 
-        <p id="dashboardMessage"></p>
+            <div class="employer-stat">
+                <p>Accepted</p>
+                <h2 id="acceptedCount">0</h2>
+            </div>
 
-        <div class="applications-container">
-          <table class="applications-table">
-            <thead>
-              <tr>
-                <th>Applicant</th>
-                <th>Position</th>
-                <th>Contact</th>
-                <th>Cover Letter</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+            <div class="employer-stat">
+                <p>Rejected</p>
+                <h2 id="rejectedCount">0</h2>
+            </div>
 
-            <tbody id="applicationsBody">
-              <tr>
-                <td colspan="6">Loading applications...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <button id="logoutButton" class="nav-button">Logout</button>
+        </section>
+
+
+        <!-- Publish and Edit Job Section -->
+        <section class="post-job-section">
+
+            <h2 id="jobFormHeading">Publish a New Job</h2>
+
+            <p>Create or update a vacancy for job seekers.</p>
+
+            <form id="jobForm">
+
+                <input type="hidden" id="editJobId" />
+
+                <input
+                    type="text"
+                    id="jobTitle"
+                    placeholder="Job title"
+                    required
+                />
+
+                <input
+                    type="text"
+                    id="companyName"
+                    placeholder="Company name"
+                    required
+                />
+
+                <input
+                    type="text"
+                    id="jobLocation"
+                    placeholder="Job location"
+                />
+
+                <select id="jobType" required>
+                    <option value="">Select job type</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Remote">Remote</option>
+                </select>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Write the job description..."
+                    required
+                ></textarea>
+
+                <button
+                    type="submit"
+                    id="jobSubmitButton"
+                    class="status-button"
+                >
+                    Publish Job
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEditButton"
+                    class="status-button"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+                <p id="jobMessage"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Manage Jobs Section -->
+        <section class="applications-section">
+
+            <h2>Manage Jobs</h2>
+
+            <p>View, edit and manage your published vacancies.</p>
+
+            <p id="manageJobsMessage"></p>
+
+            <div class="applications-container">
+
+                <table class="applications-table">
+
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Job Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="manageJobsBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading jobs...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Candidate Applications Section -->
+        <section class="applications-section">
+
+            <h2>Candidate Applications</h2>
+
+            <p id="dashboardMessage"></p>
+
+            <div class="applications-container">
+
+                <table class="applications-table">
+
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Position</th>
+                            <th>Contact</th>
+                            <th>Cover Letter</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationsBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading applications...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Logout -->
+        <button id="logoutButton" class="nav-button">
+            Logout
+        </button>
+
     </main>
 
+
+    <!-- Footer -->
     <footer class="footer">
-      <h2>CareerConnect</h2>
-      <p>Employer Dashboard</p>
+
+        <h2>CareerConnect</h2>
+
+        <p>Employer Dashboard</p>
+
+        <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+
     </footer>
 
+
     <script src="employer.js"></script>
-  </body>
+
+</body>
 </html>
